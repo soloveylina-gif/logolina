@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЛогоЛіна 🌸</title>
+<style>
+  body { font-family: 'Segoe UI', sans-serif; background: #fff0f5; text-align: center; margin: 0; padding: 0; color: #333;}
+  header { background: #ffb6c1; padding: 20px; color: #fff; }
+  .score-board { font-size: 24px; font-weight: bold; color: #d02090; margin: 10px; background: white; display: inline-block; padding: 5px 20px; border-radius: 20px; }
+  .menu-container { padding: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .sound-button { width: 70px; height: 70px; font-size: 28px; border-radius: 50%; background: #ff69b4; color: white; border: 3px solid #fff; cursor: pointer; }
+  .word-card { display: inline-block; width: 180px; margin: 10px; padding: 15px; background: #fff; border-radius: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+  .word-card img { width: 100px; height: 100px; object-fit: contain; }
+  .action-btn { display: block; width: 100%; margin: 5px 0; padding: 10px; font-size: 14px; border-radius: 10px; border: none; font-weight: bold; cursor: pointer; }
+  .btn-listen { background: #e1f5fe; color: #0277bd; }
+  .btn-mic { background: #fce4ec; color: #c2185b; }
+</style>
+</head>
+<body>
+<header><h1>ЛогоЛіна 🌸</h1><div class="score-board">Бали: <span id="score">0</span> ⭐</div></header>
+<div id="menu" class="menu-container">
+  <button class="sound-button" onclick="startExercise('R')">Р</button>
+  <button class="sound-button" onclick="startExercise('L')">Л</button>
+  <button class="sound-button" onclick="startExercise('S')">С</button>
+  <button class="sound-button" onclick="startExercise('SH')">Ш</button>
+  <button class="sound-button" onclick="startExercise('ZH')">Ж</button>
+  <button class="sound-button" onclick="startExercise('CH')">Ч</button>
+  <button class="sound-button" onclick="startExercise('Z')">З</button>
+</div>
+<div id="exercise" style="display:none;">
+  <button onclick="location.reload()" style="margin:20px; padding:10px;">← Назад</button>
+  <div id="word-container"></div>
+</div>
+<script>
+let score = 0;
+const exercises = {
+  "R": [{word: "Рак", img:"https://i.imgur.com/8w9p4Kn.png"}, {word: "Риба", img:"https://i.imgur.com/hUjXkV7.png"}],
+  "L": [{word: "Лев", img:"https://i.imgur.com/zmOuefK.png"}, {word: "Лампа", img:"https://i.imgur.com/3u8Q1cR.png"}],
+  "S": [{word: "Сонце", img:"https://i.imgur.com/GiU6VgE.png"}, {word: "Сік", img:"https://i.imgur.com/l6JDVXt.png"}],
+  "SH": [{word: "Шапка", img:"https://i.imgur.com/KW0r9N0.png"}, {word: "Шишка", img:"https://i.imgur.com/5f0f0Uw.png"}],
+  "ZH": [{word: "Жаба", img:"https://i.imgur.com/R3m4y80.png"}, {word: "Жук", img:"https://i.imgur.com/2XyW6P4.png"}],
+  "CH": [{word: "Чай", img:"https://i.imgur.com/mOat1D7.png"}, {word: "Чашка", img:"https://i.imgur.com/6z99R4T.png"}],
+  "Z": [{word: "Заєць", img:"https://i.imgur.com/pPAtU4K.png"}, {word: "Зірка", img:"https://i.imgur.com/YqMvYvX.png"}]
+};
+function startExercise(s){
+  document.getElementById('menu').style.display='none';
+  document.getElementById('exercise').style.display='block';
+  const c = document.getElementById('word-container');
+  exercises[s].forEach(i => {
+    c.innerHTML += `<div class="word-card"><img src="${i.img}"><div style="font-size:20px; font-weight:bold;">${i.word}</div>
+    <button class="action-btn btn-listen" onclick="speak('${i.word}')">Слухай 🔊</button>
+    <button class="action-btn btn-mic" onclick="alert('Молодець! +10'); addScore(10)">Скажи 🎤</button></div>`;
+  });
+}
+function speak(w){
+  let m = new SpeechSynthesisUtterance(w); m.lang='uk-UA'; window.speechSynthesis.speak(m);
+}
+function addScore(p){
+  score+=p; document.getElementById('score').innerText=score;
+}
+</script>
+</body>
+</html>
